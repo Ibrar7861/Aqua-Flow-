@@ -157,6 +157,45 @@ Sync Gradle in Android Studio.
 
 ---
 
-## 6. Swap Repositories in `RepositoryProvider.java`
-Implement `FirebaseAuthRepository`, `FirebaseCustomerRepository`, `FirebaseProductRepository`, `FirebaseCartRepository`, and `FirebaseOrderRepository` against the existing interfaces in `com.aquaflow.customer.interfaces` (exact mappings are documented in `FirebaseSyncContract.java`).
-In `RepositoryProvider.java`, instantiate the Firebase implementations when `firebaseReady` is `true` — **no Activity or XML layout needs to be rewritten**.
+## 6. Swap Repositories in `RepositoryProvider.java` & `AdminRepositoryProvider.java`
+Implement `FirebaseAuthRepository`, `FirebaseCustomerRepository`, `FirebaseProductRepository`, `FirebaseCartRepository`, and `FirebaseOrderRepository` against the existing interfaces in `com.aquaflow.customer.interfaces`, and the corresponding `FirebaseAdmin*Repository` implementations against `com.aquaflow.admin.interfaces` (exact mappings are documented in `FirebaseSyncContract.java` and `FirebaseSchemaConstants.java`).
+In `RepositoryProvider.java` and `AdminRepositoryProvider.java`, instantiate the Firebase implementations when `firebaseReady` is `true` — **no Activity or XML layout needs to be rewritten**.
+
+---
+
+## 7. Admin Module Firebase Nodes & Security Rules (`database.rules.json`)
+The full Firebase Realtime Database Security Rules for both **Customer** and **Admin** modules are provided in [`database.rules.json`](../database.rules.json).
+
+### Provisioning an Admin User in Firebase
+1. Create the administrator user in **Firebase Authentication → Users** (e.g., `admin@aquaflow.pk`) and copy their `uid`.
+2. Add the matching record under `/admins/{uid}` in Realtime Database:
+```json
+{
+  "admins": {
+    "{adminUid}": {
+      "adminId": "{adminUid}",
+      "fullName": "Saad Mahmood",
+      "email": "admin@aquaflow.pk",
+      "phone": "0300-1122334",
+      "role": "admin",
+      "title": "Operations Administrator",
+      "active": true
+    }
+  },
+  "riders": {
+    "rider_demo_03": {
+      "riderId": "rider_demo_03",
+      "fullName": "Usman Raza",
+      "phone": "0333-2244668",
+      "vehicleType": "Loader Rickshaw",
+      "vehicleNumber": "LHR-8912",
+      "zone": "DHA & Cavalry Ground",
+      "availabilityStatus": "Available",
+      "role": "rider",
+      "active": true,
+      "completedDeliveries": 62
+    }
+  }
+}
+```
+Notice `/admins/$uid` has `".write": false` in `database.rules.json`, preventing clients from self-assigning admin privileges.

@@ -3,10 +3,13 @@ package com.aquaflow.customer.repositories;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.aquaflow.admin.models.Admin;
+import com.aquaflow.admin.models.Rider;
 import com.aquaflow.customer.models.CartItem;
 import com.aquaflow.customer.models.Customer;
 import com.aquaflow.customer.models.Order;
 import com.aquaflow.customer.models.OrderItem;
+import com.aquaflow.customer.models.Product;
 import com.aquaflow.customer.utils.Constants;
 
 import org.json.JSONArray;
@@ -294,5 +297,193 @@ public class LocalStorageHelper {
         } catch (JSONException ignored) {
         }
         prefs.edit().putString(Constants.KEY_ORDERS_JSON, arr.toString()).apply();
+    }
+
+    // ---------- Admin Session & Seeding ----------
+
+    public String getSessionAdminId() {
+        return prefs.getString(Constants.KEY_SESSION_ADMIN_ID, null);
+    }
+
+    public void setSessionAdminId(String adminId) {
+        if (adminId == null) {
+            prefs.edit().remove(Constants.KEY_SESSION_ADMIN_ID).apply();
+        } else {
+            prefs.edit().putString(Constants.KEY_SESSION_ADMIN_ID, adminId).apply();
+        }
+    }
+
+    public boolean isAdminSeeded() {
+        return prefs.getBoolean(Constants.KEY_SEEDED_ADMIN_DATA, false);
+    }
+
+    public void setAdminSeeded(boolean seeded) {
+        prefs.edit().putBoolean(Constants.KEY_SEEDED_ADMIN_DATA, seeded).apply();
+    }
+
+    // ---------- Admins (/admins/{adminId}) ----------
+
+    public Map<String, Admin> loadAdmins() {
+        Map<String, Admin> map = new HashMap<>();
+        String raw = prefs.getString(Constants.KEY_ADMINS_JSON, "{}");
+        try {
+            JSONObject root = new JSONObject(raw);
+            Iterator<String> keys = root.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                JSONObject obj = root.getJSONObject(key);
+                Admin a = new Admin();
+                a.setAdminId(obj.optString("adminId", key));
+                a.setFullName(obj.optString("fullName", ""));
+                a.setEmail(obj.optString("email", ""));
+                a.setPhone(obj.optString("phone", ""));
+                a.setRole(obj.optString("role", Constants.ROLE_ADMIN));
+                a.setTitle(obj.optString("title", "Operations Administrator"));
+                a.setCreatedAt(obj.optLong("createdAt", 0L));
+                a.setUpdatedAt(obj.optLong("updatedAt", 0L));
+                a.setActive(obj.optBoolean("active", true));
+                map.put(key, a);
+            }
+        } catch (JSONException ignored) {
+        }
+        return map;
+    }
+
+    public void saveAdmins(Map<String, Admin> admins) {
+        JSONObject root = new JSONObject();
+        try {
+            for (Map.Entry<String, Admin> entry : admins.entrySet()) {
+                Admin a = entry.getValue();
+                JSONObject obj = new JSONObject();
+                obj.put("adminId", a.getAdminId());
+                obj.put("fullName", a.getFullName());
+                obj.put("email", a.getEmail());
+                obj.put("phone", a.getPhone());
+                obj.put("role", a.getRole());
+                obj.put("title", a.getTitle());
+                obj.put("createdAt", a.getCreatedAt());
+                obj.put("updatedAt", a.getUpdatedAt());
+                obj.put("active", a.isActive());
+                root.put(entry.getKey(), obj);
+            }
+        } catch (JSONException ignored) {
+        }
+        prefs.edit().putString(Constants.KEY_ADMINS_JSON, root.toString()).apply();
+    }
+
+    // ---------- Products (/products/{productId}) ----------
+
+    public List<Product> loadProducts() {
+        List<Product> list = new ArrayList<>();
+        String raw = prefs.getString(Constants.KEY_PRODUCTS_JSON, "[]");
+        try {
+            JSONArray arr = new JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject obj = arr.getJSONObject(i);
+                Product p = new Product();
+                p.setProductId(obj.optString("productId", ""));
+                p.setName(obj.optString("name", ""));
+                p.setCategory(obj.optString("category", Constants.CAT_DISPENSER));
+                p.setVolumeLabel(obj.optString("volumeLabel", ""));
+                p.setPricePkr(obj.optDouble("pricePkr", 0));
+                p.setShortDescription(obj.optString("shortDescription", ""));
+                p.setDescription(obj.optString("description", ""));
+                p.setImageResName(obj.optString("imageResName", "img_bottle_19l"));
+                p.setImageUrl(obj.optString("imageUrl", ""));
+                p.setStockQty(obj.optInt("stockQty", 0));
+                p.setAvailable(obj.optBoolean("available", true));
+                p.setPopular(obj.optBoolean("popular", false));
+                p.setPhLevel(obj.optString("phLevel", "7.2 – 7.6"));
+                p.setTdsLevel(obj.optString("tdsLevel", "110 – 130 mg/L"));
+                p.setSealType(obj.optString("sealType", "Tamper-Evident Seal"));
+                p.setSortOrder(obj.optInt("sortOrder", i + 1));
+                list.add(p);
+            }
+        } catch (JSONException ignored) {
+        }
+        return list;
+    }
+
+    public void saveProducts(List<Product> products) {
+        JSONArray arr = new JSONArray();
+        try {
+            for (Product p : products) {
+                JSONObject obj = new JSONObject();
+                obj.put("productId", p.getProductId());
+                obj.put("name", p.getName());
+                obj.put("category", p.getCategory());
+                obj.put("volumeLabel", p.getVolumeLabel());
+                obj.put("pricePkr", p.getPricePkr());
+                obj.put("shortDescription", p.getShortDescription());
+                obj.put("description", p.getDescription());
+                obj.put("imageResName", p.getImageResName());
+                obj.put("imageUrl", p.getImageUrl());
+                obj.put("stockQty", p.getStockQty());
+                obj.put("available", p.isAvailable());
+                obj.put("popular", p.isPopular());
+                obj.put("phLevel", p.getPhLevel());
+                obj.put("tdsLevel", p.getTdsLevel());
+                obj.put("sealType", p.getSealType());
+                obj.put("sortOrder", p.getSortOrder());
+                arr.put(obj);
+            }
+        } catch (JSONException ignored) {
+        }
+        prefs.edit().putString(Constants.KEY_PRODUCTS_JSON, arr.toString()).apply();
+    }
+
+    // ---------- Riders (/riders/{riderId}) ----------
+
+    public List<Rider> loadRiders() {
+        List<Rider> list = new ArrayList<>();
+        String raw = prefs.getString(Constants.KEY_RIDERS_JSON, "[]");
+        try {
+            JSONArray arr = new JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject obj = arr.getJSONObject(i);
+                Rider r = new Rider();
+                r.setRiderId(obj.optString("riderId", ""));
+                r.setFullName(obj.optString("fullName", ""));
+                r.setPhone(obj.optString("phone", ""));
+                r.setEmail(obj.optString("email", ""));
+                r.setVehicleType(obj.optString("vehicleType", "Delivery Van"));
+                r.setVehicleNumber(obj.optString("vehicleNumber", ""));
+                r.setZone(obj.optString("zone", ""));
+                r.setAvailabilityStatus(obj.optString("availabilityStatus", Rider.STATUS_AVAILABLE));
+                r.setRole(obj.optString("role", Constants.ROLE_RIDER));
+                r.setActive(obj.optBoolean("active", true));
+                r.setCompletedDeliveries(obj.optInt("completedDeliveries", 0));
+                r.setCreatedAt(obj.optLong("createdAt", 0L));
+                r.setUpdatedAt(obj.optLong("updatedAt", 0L));
+                list.add(r);
+            }
+        } catch (JSONException ignored) {
+        }
+        return list;
+    }
+
+    public void saveRiders(List<Rider> riders) {
+        JSONArray arr = new JSONArray();
+        try {
+            for (Rider r : riders) {
+                JSONObject obj = new JSONObject();
+                obj.put("riderId", r.getRiderId());
+                obj.put("fullName", r.getFullName());
+                obj.put("phone", r.getPhone());
+                obj.put("email", r.getEmail());
+                obj.put("vehicleType", r.getVehicleType());
+                obj.put("vehicleNumber", r.getVehicleNumber());
+                obj.put("zone", r.getZone());
+                obj.put("availabilityStatus", r.getAvailabilityStatus());
+                obj.put("role", r.getRole());
+                obj.put("active", r.isActive());
+                obj.put("completedDeliveries", r.getCompletedDeliveries());
+                obj.put("createdAt", r.getCreatedAt());
+                obj.put("updatedAt", r.getUpdatedAt());
+                arr.put(obj);
+            }
+        } catch (JSONException ignored) {
+        }
+        prefs.edit().putString(Constants.KEY_RIDERS_JSON, arr.toString()).apply();
     }
 }

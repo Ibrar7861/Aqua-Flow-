@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": false
+      }
+    },
+    "riders": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$riderId": {
+        ".read": "auth != null && (auth.uid == $riderId || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        ".validate": "newData.hasChildren(['riderId', 'fullName', 'phone', 'availabilityStatus', 'role']) && newData.child('role').val() == 'rider'"
+      }
+    },
+    "products": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$productId": {
+        ".validate": "newData.hasChildren(['productId', 'name', 'category', 'pricePkr', 'available']) && newData.child('pricePkr').isNumber() && newData.child('pricePkr').val() >= 0"
+      }
+    },
+    "customers": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && ((auth.uid == $uid && (!data.exists() && newData.child('role').val() == 'customer' || data.exists() && newData.child('role').val() == data.child('role').val())) || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "carts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "orders": {
+      ".indexOn": ["customerId", "assignedRiderId", "orderStatus", "createdAt"],
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$orderId": {
+        ".read": "auth != null && (data.child('customerId').val() == auth.uid || data.child('assignedRiderId').val() == auth.uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && ((!data.exists() && newData.child('customerId').val() == auth.uid && newData.child('orderStatus').val() == 'Pending') || (data.exists() && data.child('customerId').val() == auth.uid && data.child('orderStatus').val() == 'Pending' && newData.child('orderStatus').val() == 'Cancelled') || (data.exists() && root.child('admins').child(auth.uid).exists()) || (data.exists() && data.child('assignedRiderId').val() == auth.uid))"
+      }
+    }
+  }
+}

@@ -10,13 +10,15 @@ import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.aquaflow.admin.activities.AdminDashboardActivity;
+import com.aquaflow.admin.repositories.AdminRepositoryProvider;
 import com.aquaflow.customer.R;
 import com.aquaflow.customer.repositories.RepositoryProvider;
 import com.aquaflow.customer.utils.UiUtils;
 
 /**
  * Branded splash screen with animated water drop emblem.
- * Checks persistent authentication state and navigates to Home or Login.
+ * Checks persistent authentication state and navigates to Admin Dashboard, Customer Home, or Login.
  */
 public class SplashActivity extends AppCompatActivity {
 
@@ -36,11 +38,17 @@ public class SplashActivity extends AppCompatActivity {
 
         // Pre-warm repositories (seeds demo account/orders on first launch if in Demo Mode)
         RepositoryProvider provider = RepositoryProvider.getInstance(this);
+        AdminRepositoryProvider adminProvider = AdminRepositoryProvider.getInstance(this);
 
         navigateRunnable = () -> {
-            Intent target = provider.getAuthRepository().isLoggedIn()
-                    ? new Intent(SplashActivity.this, HomeActivity.class)
-                    : new Intent(SplashActivity.this, LoginActivity.class);
+            Intent target;
+            if (adminProvider.getAuthRepository().isLoggedIn()) {
+                target = new Intent(SplashActivity.this, AdminDashboardActivity.class);
+            } else if (provider.getAuthRepository().isLoggedIn()) {
+                target = new Intent(SplashActivity.this, HomeActivity.class);
+            } else {
+                target = new Intent(SplashActivity.this, LoginActivity.class);
+            }
             startActivity(target);
             finish();
         };

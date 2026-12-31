@@ -7,18 +7,47 @@ import com.aquaflow.customer.utils.Constants;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /**
  * Sample water product catalog used in Demo Mode.
- * Includes the core AquaFlow lineup in PKR with realistic water quality specs.
+ * Shares persistent product storage with Admin Module when LocalStorageHelper is provided.
  */
 public class LocalProductRepository implements ProductRepository {
 
-    private final List<Product> products;
+    private final LocalStorageHelper storage;
+    private final List<Product> fallbackProducts;
 
     public LocalProductRepository() {
-        this.products = buildSampleCatalog();
+        this.storage = null;
+        this.fallbackProducts = buildSampleCatalog();
+    }
+
+    public LocalProductRepository(LocalStorageHelper storage) {
+        this.storage = storage;
+        this.fallbackProducts = buildSampleCatalog();
+        ensureProductsSeeded();
+    }
+
+    private void ensureProductsSeeded() {
+        if (storage == null) return;
+        List<Product> existing = storage.loadProducts();
+        if (existing.isEmpty()) {
+            storage.saveProducts(buildSampleCatalog());
+        }
+    }
+
+    private List<Product> currentCatalog() {
+        if (storage != null) {
+            List<Product> stored = storage.loadProducts();
+            if (!stored.isEmpty()) {
+                Collections.sort(stored, Comparator.comparingInt(Product::getSortOrder));
+                return stored;
+            }
+        }
+        return fallbackProducts;
     }
 
     private List<Product> buildSampleCatalog() {
@@ -131,14 +160,20 @@ public class LocalProductRepository implements ProductRepository {
 
     @Override
     public void getAllProducts(DataCallback<List<Product>> callback) {
-        callback.onSuccess(new ArrayList<>(products));
+        List<Product> available = new ArrayList<>();
+        for (Product p : currentCatalog()) {
+            if (p.isAvailable()) {
+                available.add(p);
+            }
+        }
+        callback.onSuccess(available);
     }
 
     @Override
     public void getPopularProducts(DataCallback<List<Product>> callback) {
         List<Product> popular = new ArrayList<>();
-        for (Product p : products) {
-            if (p.isPopular()) {
+        for (Product p : currentCatalog()) {
+            if (p.isAvailable() && p.isPopular()) {
                 popular.add(p);
             }
         }
@@ -147,8 +182,8 @@ public class LocalProductRepository implements ProductRepository {
 
     @Override
     public void getProductById(String productId, DataCallback<Product> callback) {
-        for (Product p : products) {
-            if (p.getProductId().equals(productId)) {
+        for (Product p : currentCatalog()) {
+            if (p.getProductId() != null && p.getProductId().equals(productId)) {
                 callback.onSuccess(p);
                 return;
             }

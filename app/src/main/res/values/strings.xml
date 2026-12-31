@@ -118,4 +118,33 @@
     <string name="logout_btn">Log Out</string>
     <string name="account_details">Account Details</string>
     <string name="backend_status_title">Data Storage Mode</string>
+
+    <!-- Admin Module -->
+    <string name="admin_portal_title">Admin Control Center</string>
+    <string name="admin_login_title">Admin Portal Sign In</string>
+    <string name="admin_login_subtitle">Authorized AquaFlow administrators only. Manage orders, riders, inventory, and analytics.</string>
+    <string name="admin_demo_fill_btn">Use Demo Admin Account</string>
+    <string name="admin_switch_to_admin">Administrator Portal</string>
+    <string name="admin_back_to_customer">Sign in as Customer instead</string>
+
+    <string name="admin_nav_dashboard">Dashboard</string>
+    <string name="admin_nav_orders">Orders</string>
+    <string name="admin_nav_products">Products</string>
+    <string name="admin_nav_riders">Riders</string>
+    <string name="admin_nav_reports">Reports</string>
+
+    <string name="admin_orders_title">Order Management</string>
+    <string name="admin_order_details_title">Manage Order</string>
+    <string name="admin_riders_title">Delivery Riders</string>
+    <string name="admin_products_title">Product Catalog</string>
+    <string name="admin_customers_title">Registered Customers</string>
+    <string name="admin_reports_title">Reports &amp; Analytics</string>
+    <string name="admin_profile_title">Admin Profile</string>
+
+    <string name="admin_confirm_order">Confirm Order</string>
+    <string name="admin_reject_order">Reject Order</string>
+    <string name="admin_assign_rider">Assign Delivery Rider</string>
+    <string name="admin_reassign_rider">Reassign Rider</string>
+    <string name="admin_add_product">Add Product</string>
+    <string name="admin_add_rider">Add Rider</string>
 </resources>
