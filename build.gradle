@@ -1,0 +1,6 @@
+// Top-level build file for AquaFlow (Customer Module) - Strictly Java & XML
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+    // TODO [Firebase Step 2]: Uncomment after placing google-services.json in app/
+    // id 'com.google.gms.google-services' version '4.4.2' apply false
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <!-- Ground shadow -->
+    <path
+        android:fillColor="#1A023E8A"
+        android:pathData="M48,124 C48,121.3 57.8,119 70,119 C82.2,119 92,121.3 92,124 C92,126.7 82.2,129 70,129 C57.8,129 48,126.7 48,124 Z" />
+    <!-- Cap -->
+    <path
+        android:fillColor="#023E8A"
+        android:pathData="M61,26 L79,26 L79,34 L61,34 Z" />
+    <!-- Side carry handle -->
+    <path
+        android:fillColor="#0096C7"
+        android:pathData="M48,46 L52,46 L52,51 L48,51 C44,51 42,54 42,58 L42,74 C42,78 44,81 48,81 L52,81 L52,86 L48,86 C41,86 37,81 37,74 L37,58 C37,51 41,46 48,46 Z" />
+    <!-- Bottle body -->
+    <path
+        android:pathData="M60,34 L49,47 C46,51 45,55 45,60 L45,112 C45,118.5 50,123 56,123 L84,123 C90,123 95,118.5 95,112 L95,60 C95,55 94,51 91,47 L80,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="45"
+                android:startY="40"
+                android:endX="95"
+                android:endY="120"
+                android:type="linear">
+                <item android:color="#E0F8FF" android:offset="0.0" />
+                <item android:color="#90E0EF" android:offset="0.55" />
+                <item android:color="#0096C7" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Water tint -->
+    <path
+        android:fillColor="#0077B6"
+        android:fillAlpha="0.28"
+        android:pathData="M45,67 C56,62 66,73 78,67 C86,63 91,67 95,64 L95,112 C95,118.5 90,123 84,123 L56,123 C50,123 45,118.5 45,112 Z" />
+    <!-- Label -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,76 L95,76 L95,99 L45,99 Z" />
+    <path
+        android:fillColor="#0077B6"
+        android:pathData="M45,76 L95,76 L95,79.5 L45,79.5 Z" />
+    <path
+        android:fillColor="#00B4D8"
+        android:pathData="M59,83 C59,83 55,87.5 55,89.8 C55,92 56.8,93.7 59,93.7 C61.2,93.7 63,92 63,89.8 C63,87.5 59,83 59,83 Z" />
+    <path
+        android:fillColor="#0F2A3D"
+        android:pathData="M67,85 L87,85 L87,87.8 L67,87.8 Z" />
+    <path
+        android:fillColor="#0096C7"
+        android:pathData="M67,90 L81,90 L81,92.5 L67,92.5 Z" />
+    <!-- Shine -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6"
+        android:pathData="M51,54 L55,51 L55,113 C52.5,112 51,110 51,107 Z" />
+    <!-- 6L badge -->
+    <path
+        android:fillColor="#0096C7"
+        android:pathData="M98,42 m-13.5,0 a13.5,13.5 0 1,0 27,0 a13.5,13.5 0 1,0 -27,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M93.5,46.8 C91.2,46.8 89.8,45 89.8,42.2 C89.8,38.8 91.5,36.8 94.3,36.8 L94.3,38.6 C92.7,38.6 91.8,39.6 91.6,41 C92.2,40.5 92.9,40.3 93.7,40.3 C95.4,40.3 96.7,41.6 96.7,43.5 C96.7,45.5 95.4,46.8 93.5,46.8 Z M93.3,41.9 C92.4,41.9 91.8,42.5 91.8,43.5 C91.8,44.4 92.4,45.1 93.3,45.1 C94.2,45.1 94.8,44.5 94.8,43.5 C94.8,42.5 94.2,41.9 93.3,41.9 Z M98.5,46.6 L98.5,37 L100.6,37 L100.6,44.8 L104,44.8 L104,46.6 Z" />
+</vector>

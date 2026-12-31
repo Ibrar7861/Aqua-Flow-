@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <!-- Ground shadow -->
+    <path
+        android:fillColor="#1A023E8A"
+        android:pathData="M22,120 C22,117.5 43.5,115.5 70,115.5 C96.5,115.5 118,117.5 118,120 C118,122.5 96.5,124.5 70,124.5 C43.5,124.5 22,122.5 22,120 Z" />
+    <!-- Carton base -->
+    <path
+        android:fillColor="#0077B6"
+        android:pathData="M24,78 L116,78 L116,115 C116,118 113.5,120 110.5,120 L29.5,120 C26.5,120 24,118 24,115 Z" />
+    <path
+        android:fillColor="#00B4D8"
+        android:pathData="M24,94 C44,86 64,102 88,92 C100,87 109,91 116,89 L116,115 C116,118 113.5,120 110.5,120 L29.5,120 C26.5,120 24,118 24,115 Z" />
+    <!-- Label bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.92"
+        android:pathData="M42,96 L98,96 L98,108 L42,108 Z" />
+    <path
+        android:fillColor="#0077B6"
+        android:pathData="M50,100.5 L90,100.5 L90,103.5 L50,103.5 Z" />
+    <!-- 4 compact 500ml bottles peeking out -->
+    <path android:fillColor="#023E8A" android:pathData="M34,42 L44,42 L44,47 L34,47 Z" />
+    <path android:fillColor="#CAF0F8" android:pathData="M32,47 L46,47 L48,54 L48,78 L30,78 L30,54 Z" />
+    <path android:fillColor="#023E8A" android:pathData="M55,42 L65,42 L65,47 L55,47 Z" />
+    <path android:fillColor="#B2EBF2" android:pathData="M53,47 L67,47 L69,54 L69,78 L51,78 L51,54 Z" />
+    <path android:fillColor="#023E8A" android:pathData="M76,42 L86,42 L86,47 L76,47 Z" />
+    <path android:fillColor="#CAF0F8" android:pathData="M74,47 L88,47 L90,54 L90,78 L72,78 L72,54 Z" />
+    <path android:fillColor="#023E8A" android:pathData="M97,42 L107,42 L107,47 L97,47 Z" />
+    <path android:fillColor="#B2EBF2" android:pathData="M95,47 L109,47 L111,54 L111,78 L93,78 L93,54 Z" />
+    <!-- White bottle label stripes -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,62 L48,62 L48,69 L30,69 Z M51,62 L69,62 L69,69 L51,69 Z M72,62 L90,62 L90,69 L72,69 Z M93,62 L111,62 L111,69 L93,69 Z" />
+    <!-- 12x badge -->
+    <path android:fillColor="#023E8A" android:pathData="M108,34 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M101.8,38.5 L101.8,31.3 L100,32.3 L100,30.6 L102.2,29.4 L103.6,29.4 L103.6,38.5 Z M105.7,38.5 L105.7,37 L108.7,34.1 C109.4,33.4 109.7,32.9 109.7,32.3 C109.7,31.5 109.1,31 108.4,31 C107.6,31 107.1,31.6 107,32.4 L105.4,32.3 C105.4,30.6 106.7,29.4 108.5,29.4 C110.2,29.4 111.5,30.5 111.5,32.2 C111.5,33.2 110.9,34.1 109.7,35.2 L108.1,36.8 L111.6,36.8 L111.6,38.5 Z" />
+</vector>

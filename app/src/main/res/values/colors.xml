@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Palette: Professional Water Blue -->
+    <color name="aqua_primary">#0077B6</color>
+    <color name="aqua_primary_dark">#023E8A</color>
+    <color name="aqua_primary_light">#0096C7</color>
+    <color name="aqua_primary_container">#DCEFFA</color>
+    <color name="aqua_on_primary">#FFFFFF</color>
+    <color name="aqua_on_primary_container">#012A4A</color>
+
+    <!-- Accent Palette: Fresh Light Cyan -->
+    <color name="aqua_accent">#00B4D8</color>
+    <color name="aqua_accent_light">#48CAE4</color>
+    <color name="aqua_accent_soft">#90E0EF</color>
+    <color name="aqua_accent_container">#E0F7FA</color>
+    <color name="aqua_on_accent">#FFFFFF</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="aqua_background">#F4FAFD</color>
+    <color name="aqua_surface">#FFFFFF</color>
+    <color name="aqua_surface_tinted">#EDF6FB</color>
+    <color name="aqua_surface_hero_start">#0077B6</color>
+    <color name="aqua_surface_hero_end">#00B4D8</color>
+    <color name="aqua_outline">#D1E4F0</color>
+    <color name="aqua_outline_strong">#A8C9DC</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#0F2A3D</color>
+    <color name="text_secondary">#527084</color>
+    <color name="text_muted">#7E97A8</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_on_dark_muted">#D8F3FF</color>
+
+    <!-- Semantic / Status Colors -->
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_pending_fg">#B45309</color>
+
+    <color name="status_confirmed_bg">#E0F2FE</color>
+    <color name="status_confirmed_fg">#0369A1</color>
+
+    <color name="status_assigned_bg">#EDE9FE</color>
+    <color name="status_assigned_fg">#6D28D9</color>
+
+    <color name="status_ontheway_bg">#CFFAFE</color>
+    <color name="status_ontheway_fg">#0E7490</color>
+
+    <color name="status_delivered_bg">#DCFCE7</color>
+    <color name="status_delivered_fg">#15803D</color>
+
+    <color name="status_cancelled_bg">#FEE2E2</color>
+    <color name="status_cancelled_fg">#B91C1C</color>
+
+    <!-- Demo Mode Banner -->
+    <color name="demo_badge_bg">#FFF4E5</color>
+    <color name="demo_badge_fg">#B45309</color>
+    <color name="demo_badge_stroke">#FCD34D</color>
+
+    <!-- Firebase Connected Banner -->
+    <color name="live_badge_bg">#E3F7EF</color>
+    <color name="live_badge_fg">#15803D</color>
+
+    <!-- Utility -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="ripple_blue">#1A0077B6</color>
+    <color name="divider_color">#E4EFF5</color>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">28dp</dimen>
+    <dimen name="screen_padding_large">36dp</dimen>
+    <dimen name="popular_card_width">196dp</dimen>
+    <dimen name="product_hero_height">290dp</dimen>
+    <integer name="product_grid_columns">3</integer>
+</resources>

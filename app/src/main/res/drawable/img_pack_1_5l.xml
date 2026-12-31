@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <!-- Ground shadow -->
+    <path
+        android:fillColor="#1A023E8A"
+        android:pathData="M24,122 C24,119 44.6,116.5 70,116.5 C95.4,116.5 116,119 116,122 C116,125 95.4,127.5 70,127.5 C44.6,127.5 24,125 24,122 Z" />
+    <!-- Back row bottles -->
+    <path android:fillColor="#023E8A" android:pathData="M34,30 L44,30 L44,35 L34,35 Z" />
+    <path android:fillColor="#90E0EF" android:pathData="M32,35 L46,35 L48,43 L48,110 L30,110 L30,43 Z" />
+    <path android:fillColor="#023E8A" android:pathData="M65,28 L75,28 L75,33 L65,33 Z" />
+    <path android:fillColor="#90E0EF" android:pathData="M63,33 L77,33 L79,41 L79,110 L61,110 L61,41 Z" />
+    <path android:fillColor="#023E8A" android:pathData="M96,30 L106,30 L106,35 L96,35 Z" />
+    <path android:fillColor="#90E0EF" android:pathData="M94,35 L108,35 L110,43 L110,110 L92,110 L92,43 Z" />
+    <!-- Front row bottle 1 -->
+    <path android:fillColor="#0077B6" android:pathData="M43,36 L54,36 L54,42 L43,42 Z" />
+    <path android:fillColor="#C5F1FC" android:pathData="M41,42 L56,42 L59,51 L59,116 C59,118.5 57,120 54.5,120 L42.5,120 C40,120 38,118.5 38,116 L38,51 Z" />
+    <path android:fillColor="#0096C7" android:fillAlpha="0.35" android:pathData="M38,68 L59,68 L59,116 C59,118.5 57,120 54.5,120 L42.5,120 C40,120 38,118.5 38,116 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M38,74 L59,74 L59,90 L38,90 Z" />
+    <path android:fillColor="#0077B6" android:pathData="M38,74 L59,74 L59,77 L38,77 Z" />
+    <!-- Front row bottle 2 -->
+    <path android:fillColor="#0077B6" android:pathData="M64.5,36 L75.5,36 L75.5,42 L64.5,42 Z" />
+    <path android:fillColor="#D4F5FD" android:pathData="M62.5,42 L77.5,42 L80.5,51 L80.5,116 C80.5,118.5 78.5,120 76,120 L64,120 C61.5,120 59.5,118.5 59.5,116 L59.5,51 Z" />
+    <path android:fillColor="#0096C7" android:fillAlpha="0.38" android:pathData="M59.5,68 L80.5,68 L80.5,116 C80.5,118.5 78.5,120 76,120 L64,120 C61.5,120 59.5,118.5 59.5,116 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M59.5,74 L80.5,74 L80.5,90 L59.5,90 Z" />
+    <path android:fillColor="#0077B6" android:pathData="M59.5,74 L80.5,74 L80.5,77 L59.5,77 Z" />
+    <!-- Front row bottle 3 -->
+    <path android:fillColor="#0077B6" android:pathData="M86,36 L97,36 L97,42 L86,42 Z" />
+    <path android:fillColor="#C5F1FC" android:pathData="M84,42 L99,42 L102,51 L102,116 C102,118.5 100,120 97.5,120 L85.5,120 C83,120 81,118.5 81,116 L81,51 Z" />
+    <path android:fillColor="#0096C7" android:fillAlpha="0.35" android:pathData="M81,68 L102,68 L102,116 C102,118.5 100,120 97.5,120 L85.5,120 C83,120 81,118.5 81,116 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M81,74 L102,74 L102,90 L81,90 Z" />
+    <path android:fillColor="#0077B6" android:pathData="M81,74 L102,74 L102,77 L81,77 Z" />
+    <!-- Shrink wrap overlay band -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.45" android:pathData="M28,96 L112,96 L112,117 C112,119.5 109.5,121 107,121 L33,121 C30.5,121 28,119.5 28,117 Z" />
+    <path android:fillColor="#0077B6" android:pathData="M28,101 L112,101 L112,113 L28,113 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M48,105 L92,105 L92,109 L48,109 Z" />
+    <!-- 6-pack badge -->
+    <path android:fillColor="#00B4D8" android:pathData="M108,34 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M104.2,39 C101.8,39 100.4,37.2 100.4,34.4 C100.4,31 102.2,29 105,29 L105,30.8 C103.4,30.8 102.5,31.8 102.3,33.2 C102.9,32.7 103.6,32.5 104.4,32.5 C106.1,32.5 107.4,33.8 107.4,35.7 C107.4,37.7 106.1,39 104.2,39 Z M104,34.1 C103.1,34.1 102.5,34.7 102.5,35.7 C102.5,36.6 103.1,37.3 104,37.3 C104.9,37.3 105.5,36.7 105.5,35.7 C105.5,34.7 104.9,34.1 104,34.1 Z M109,38.8 L109,31.8 L110.9,31.8 L110.9,34.5 L113.5,31.8 L115.8,31.8 L112.9,34.7 L116,38.8 L113.7,38.8 L111.5,35.9 L110.9,36.5 L110.9,38.8 Z" />
+</vector>

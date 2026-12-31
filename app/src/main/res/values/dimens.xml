@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="screen_padding_large">24dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_radius_large">22dp</dimen>
+    <dimen name="card_radius_small">12dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_radius">14dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+    <dimen name="spacing_xxl">32dp</dimen>
+    <dimen name="product_thumb_size">88dp</dimen>
+    <dimen name="product_hero_height">240dp</dimen>
+    <dimen name="popular_card_width">168dp</dimen>
+    <dimen name="content_max_width">720dp</dimen>
+    <integer name="product_grid_columns">2</integer>
+</resources>

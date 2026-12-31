@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaFlow</string>
+    <string name="app_full_name">AquaFlow – Water Delivery</string>
+    <string name="app_tagline">Pure, safe mineral water delivered to your doorstep.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Mode Badges -->
+    <string name="demo_mode_label">Demo Mode • Local Storage</string>
+    <string name="live_mode_label">Connected • Firebase Live</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="login_subtitle">Sign in to order fresh water and track deliveries.</string>
+    <string name="email_label">Email Address</string>
+    <string name="password_label">Password</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="full_name_label">Full Name</string>
+    <string name="phone_label">Contact Number (e.g. 0300-1234567)</string>
+    <string name="address_label">Delivery Address</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login_btn">Sign In</string>
+    <string name="register_btn">Create Account</string>
+    <string name="demo_fill_btn">Use Demo Customer Account</string>
+    <string name="no_account_prompt">New to AquaFlow? </string>
+    <string name="register_link">Sign Up</string>
+    <string name="have_account_prompt">Already have an account? </string>
+    <string name="login_link">Sign In</string>
+    <string name="create_account_title">Create Account</string>
+    <string name="create_account_subtitle">Join AquaFlow for fast, reliable mineral water delivery.</string>
+    <string name="forgot_title">Reset Password</string>
+    <string name="forgot_subtitle">Enter your registered email and we will send password reset instructions.</string>
+    <string name="send_reset_btn">Send Reset Link</string>
+    <string name="back_to_login">Back to Sign In</string>
+
+    <!-- Home -->
+    <string name="deliver_to">Deliver to</string>
+    <string name="search_products_hint">Search 19L bottle, 1.5L pack…</string>
+    <string name="promo_badge">FREE DELIVERY</string>
+    <string name="promo_title">Free delivery on orders\nabove PKR 1,500</string>
+    <string name="promo_subtitle">Freshly sealed, lab-tested mineral water at your door in 45–60 mins.</string>
+    <string name="order_now">Order Now</string>
+    <string name="categories_title">Categories</string>
+    <string name="popular_title">Popular Products</string>
+    <string name="see_all">See All</string>
+    <string name="quick_actions">Quick Access</string>
+    <string name="active_order_title">Active Delivery</string>
+    <string name="track_order">Track Order</string>
+
+    <!-- Products -->
+    <string name="products_title">Water Products</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="no_products_title">No matching products</string>
+    <string name="no_products_desc">Try a different search term or reset your category filter.</string>
+    <string name="reset_filters">Reset Filters</string>
+
+    <!-- Product Details -->
+    <string name="product_details_title">Product Details</string>
+    <string name="quality_highlights">Water Quality Specs</string>
+    <string name="total_price">Total Price</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Shopping Cart</string>
+    <string name="empty_cart_title">Your cart is empty</string>
+    <string name="empty_cart_desc">Add pure, sealed water bottles or family packs to get started.</string>
+    <string name="browse_products">Browse Products</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="delivery_charges">Delivery Charges</string>
+    <string name="grand_total">Grand Total</string>
+    <string name="free_label">FREE</string>
+    <string name="proceed_to_checkout">Proceed to Checkout</string>
+    <string name="clear_cart">Clear</string>
+
+    <!-- Checkout -->
+    <string name="checkout_title">Checkout</string>
+    <string name="delivery_details">Delivery Details</string>
+    <string name="delivery_slot_title">Preferred Delivery Time</string>
+    <string name="delivery_notes_label">Delivery Instructions (Optional)</string>
+    <string name="payment_method_title">Payment Method</string>
+    <string name="cod_title">Cash on Delivery (COD)</string>
+    <string name="cod_subtitle">Pay in cash when your water bottles arrive at your doorstep.</string>
+    <string name="order_summary">Order Summary</string>
+    <string name="place_order">Place Order</string>
+    <string name="placing_order">Placing Order…</string>
+
+    <!-- Confirmation -->
+    <string name="order_confirmed_title">Order Placed Successfully!</string>
+    <string name="order_confirmed_subtitle">Thank you for choosing AquaFlow. Your order has been received and is awaiting confirmation.</string>
+    <string name="order_id_label">Order ID</string>
+    <string name="copy_id">Copy</string>
+    <string name="view_my_orders">View My Orders</string>
+    <string name="back_to_home">Back to Home</string>
+
+    <!-- Orders -->
+    <string name="my_orders_title">My Orders</string>
+    <string name="tab_active_orders">Active</string>
+    <string name="tab_previous_orders">Previous</string>
+    <string name="empty_active_orders_title">No active orders</string>
+    <string name="empty_active_orders_desc">When you place an order, you can track every step right here.</string>
+    <string name="empty_previous_orders_title">No previous orders yet</string>
+    <string name="empty_previous_orders_desc">Your delivered and cancelled orders will appear here.</string>
+    <string name="order_details_title">Order Details</string>
+    <string name="order_progress_title">Delivery Progress</string>
+    <string name="rider_info_title">Delivery Rider</string>
+    <string name="payment_info_title">Payment Information</string>
+    <string name="cancel_order_btn">Cancel Order</string>
+    <string name="reorder_btn">Reorder Items</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="edit_profile_btn">Edit Profile</string>
+    <string name="logout_btn">Log Out</string>
+    <string name="account_details">Account Details</string>
+    <string name="backend_status_title">Data Storage Mode</string>
+</resources>

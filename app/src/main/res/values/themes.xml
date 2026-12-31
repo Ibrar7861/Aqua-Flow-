@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Material Design 3 Light Theme for AquaFlow -->
+    <style name="Theme.AquaFlow" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/aqua_primary</item>
+        <item name="colorOnPrimary">@color/aqua_on_primary</item>
+        <item name="colorPrimaryContainer">@color/aqua_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/aqua_on_primary_container</item>
+
+        <item name="colorSecondary">@color/aqua_accent</item>
+        <item name="colorOnSecondary">@color/aqua_on_accent</item>
+        <item name="colorSecondaryContainer">@color/aqua_accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/aqua_on_primary_container</item>
+
+        <item name="android:colorBackground">@color/aqua_background</item>
+        <item name="colorSurface">@color/aqua_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/aqua_outline</item>
+        <item name="colorError">@color/status_cancelled_fg</item>
+
+        <item name="android:windowBackground">@color/aqua_background</item>
+        <item name="android:statusBarColor">@color/aqua_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/aqua_surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorControlHighlight">@color/ripple_blue</item>
+    </style>
+
+    <!-- Branded Splash Screen Theme -->
+    <style name="Theme.AquaFlow.Splash" parent="Theme.AquaFlow">
+        <item name="android:statusBarColor">@color/aqua_primary_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/aqua_primary</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+    </style>
+
+    <!-- Reusable Card Style -->
+    <style name="Widget.AquaFlow.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/aqua_surface</item>
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeColor">@color/aqua_outline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Primary Rounded Button -->
+    <style name="Widget.AquaFlow.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/aqua_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+    </style>
+
+    <!-- Outlined Rounded Button -->
+    <style name="Widget.AquaFlow.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/aqua_primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/aqua_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+    </style>
+
+    <!-- Outlined Input Field -->
+    <style name="Widget.AquaFlow.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/aqua_primary</item>
+        <item name="boxBackgroundColor">@color/aqua_surface</item>
+        <item name="hintTextColor">@color/aqua_primary</item>
+    </style>
+
+    <!-- Category Filter Chip -->
+    <style name="Widget.AquaFlow.FilterChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg_selector</item>
+        <item name="chipStrokeColor">@color/chip_stroke_selector</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text_selector</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">38dp</item>
+    </style>
+
+    <!-- Bottom Navigation Style -->
+    <style name="Widget.AquaFlow.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/aqua_surface</item>
+        <item name="itemIconTint">@color/bottom_nav_selector</item>
+        <item name="itemTextColor">@color/bottom_nav_selector</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.AquaFlow.BottomNavIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+    <style name="Widget.AquaFlow.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/aqua_primary_container</item>
+    </style>
+</resources>
