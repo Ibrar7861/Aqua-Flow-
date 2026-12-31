@@ -81,6 +81,10 @@ public class LoginActivity extends AppCompatActivity {
 
         findViewById(R.id.tvGoToRegister).setOnClickListener(v ->
                 startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
+
+        findViewById(R.id.tvGoToAdminLogin).setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this,
+                        com.aquaflow.admin.activities.AdminLoginActivity.class)));
     }
 
     private void attemptLogin() {

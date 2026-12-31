@@ -37,7 +37,7 @@ public class RepositoryProvider {
         LocalStorageHelper storage = new LocalStorageHelper(appCtx);
         this.authRepository = new LocalAuthRepository(storage);
         this.customerRepository = new LocalCustomerRepository(storage);
-        this.productRepository = new LocalProductRepository();
+        this.productRepository = new LocalProductRepository(storage);
         this.cartRepository = new LocalCartRepository(storage);
         this.orderRepository = new LocalOrderRepository(storage);
     }

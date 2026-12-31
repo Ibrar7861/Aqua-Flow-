@@ -92,6 +92,55 @@
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- ==================== ADMIN MODULE ==================== -->
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminLoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminDashboardActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminOrdersActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminOrderDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminRidersActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminProductsActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminCustomersActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminReportsActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="com.aquaflow.admin.activities.AdminProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

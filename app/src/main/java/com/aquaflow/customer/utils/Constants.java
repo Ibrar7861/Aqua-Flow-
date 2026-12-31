@@ -37,14 +37,24 @@ public final class Constants {
     public static final String EXTRA_CATEGORY = "extra_category";
     public static final String EXTRA_SHOW_CONFIRMATION_ORDER = "extra_confirmation_order";
 
+    // Roles
+    public static final String ROLE_CUSTOMER = "customer";
+    public static final String ROLE_ADMIN = "admin";
+    public static final String ROLE_RIDER = "rider";
+
     // Local SharedPreferences
     public static final String PREFS_NAME = "aquaflow_local_store";
     public static final String KEY_CUSTOMERS_JSON = "customers_json";
+    public static final String KEY_ADMINS_JSON = "admins_json";
+    public static final String KEY_RIDERS_JSON = "riders_json";
+    public static final String KEY_PRODUCTS_JSON = "products_json";
     public static final String KEY_PASSWORD_HASHES_JSON = "password_hashes_json";
     public static final String KEY_SESSION_CUSTOMER_ID = "session_customer_id";
+    public static final String KEY_SESSION_ADMIN_ID = "session_admin_id";
     public static final String KEY_CARTS_JSON = "carts_json";
     public static final String KEY_ORDERS_JSON = "orders_json";
     public static final String KEY_SEEDED_DEMO_DATA = "seeded_demo_data_v1";
+    public static final String KEY_SEEDED_ADMIN_DATA = "seeded_admin_data_v1";
 
     // Demo Credentials (clearly presented as Demo Mode in UI)
     public static final String DEMO_CUSTOMER_ID = "cust_demo_001";
@@ -53,4 +63,14 @@ public final class Constants {
     public static final String DEMO_NAME = "Ahmed Khan";
     public static final String DEMO_PHONE = "0300-4567890";
     public static final String DEMO_ADDRESS = "House 14-B, Street 7, Gulberg III, Lahore";
+
+    // Demo Admin Credentials (clearly presented as Demo Mode in UI)
+    public static final String DEMO_ADMIN_ID = "admin_demo_001";
+    public static final String DEMO_ADMIN_EMAIL = "admin@aquaflow.pk";
+    public static final String DEMO_ADMIN_PASSWORD = "Admin@123";
+    public static final String DEMO_ADMIN_NAME = "Saad Mahmood";
+    public static final String DEMO_ADMIN_PHONE = "0300-1122334";
+
+    // Admin Intent Extras
+    public static final String EXTRA_ORDER_FILTER_STATUS = "extra_order_filter_status";
 }
